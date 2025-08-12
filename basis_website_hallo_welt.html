@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hallo Welt</title>
+  <meta name="description" content="Eine minimale Beispiel-Website mit dem Titel 'Hallo Welt'." />
+  <style>
+    :root{
+      --bg: #0f172a; /* slate-900 */
+      --fg: #e5e7eb; /* gray-200 */
+      --muted: #94a3b8; /* slate-400 */
+      --accent: #22d3ee; /* cyan-400 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--fg);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,0.18), transparent 60%),
+                  radial-gradient(1000px 600px at -10% 110%, rgba(34,211,238,0.12), transparent 60%),
+                  var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    main {
+      width: min(900px, 100%);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1.25rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+    }
+    h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.125rem); }
+    .actions { margin-top: 1.25rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; font-weight: 600;
+      padding: .7rem 1rem; border-radius: .8rem; transition: transform .1s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn.primary { background: var(--accent); color: #0b1020; box-shadow: 0 8px 20px rgba(34,211,238,0.35); }
+    .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(34,211,238,0.45); }
+    .btn.ghost { background: transparent; color: var(--fg); border: 1px solid rgba(255,255,255,0.16); }
+    .btn.ghost:hover { background: rgba(255,255,255,0.06); }
+    footer { margin-top: 1.25rem; font-size: .9rem; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hallo Welt</h1>
+    <p>Willkommen! Dies ist eine minimale Startseite, die du beliebig erweitern kannst.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="alert('Hallo Welt!')">Klick mich</button>
+      <a class="btn ghost" href="#start">Mehr erfahren</a>
+    </div>
+    <footer>
+      <p>
+        <span id="jahr"></span> · Erstellt mit HTML &amp; CSS. 
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Jahr automatisch einsetzen
+    document.getElementById('jahr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
